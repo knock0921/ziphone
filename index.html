@@ -2,7 +2,7 @@
 <html lang="ko" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>직폰</title>
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="직폰" />
@@ -245,13 +245,19 @@
       .store-card { padding: 20px 18px; }
       .store-name { font-size: 23px; }
     }
+  
+    /* === iOS/갤럭시 홈 화면 앱 모드 상·하단 안전 여백 === */
+    body {
+      padding-top: max(16px, env(safe-area-inset-top)) !important;
+      padding-bottom: max(20px, env(safe-area-inset-bottom)) !important;
+    }
   </style>
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
   <link rel="manifest" href="manifest.json" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="직폰" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="theme-color" content="#18191D" />
 </head>
 <body>
