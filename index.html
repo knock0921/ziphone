@@ -238,6 +238,13 @@
       transform: scale(1.06);
       animation: none;
     }
+
+    @media (max-width: 480px) {
+      html, body { overflow-x: hidden; }
+      .meta-row span:last-child { white-space: normal; word-break: keep-all; }
+      .store-card { padding: 20px 18px; }
+      .store-name { font-size: 23px; }
+    }
   </style>
 </head>
 <body>
