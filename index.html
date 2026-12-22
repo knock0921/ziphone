@@ -201,20 +201,42 @@
       .grid { grid-template-columns: 1fr; gap: 14px; }
       main { justify-content: flex-start; padding-top: 18px; }
     }
+    @keyframes gentleBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-2.5px); }
+    }
     .click-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
       font-size: 12px;
-      font-weight: 800;
-      color: var(--muted);
-      padding: 4px 9px;
+      font-weight: 900;
+      padding: 5px 10px;
       border-radius: 999px;
-      background: var(--surface-soft);
-      border: 1px solid var(--line);
       letter-spacing: -0.01em;
-      transition: transform .18s ease, color .18s ease, border-color .18s ease;
+      animation: gentleBounce 2.2s ease-in-out infinite;
+    }
+    .store-card.sajik .click-hint {
+      background: #FEF3C7; color: #92400E; border: 1px solid #F59E0B;
+    }
+    .store-card.guseo .click-hint {
+      background: #FFE4E6; color: #BE123C; border: 1px solid #FB7185;
+    }
+    .store-card.wassa .click-hint {
+      background: #FCE7F3; color: #9D174D; border: 1px solid #F472B6;
+    }
+    :root:not([data-theme="light"]) .store-card.sajik .click-hint {
+      background: rgba(255, 212, 0, 0.16); color: #FDE047; border-color: rgba(255, 212, 0, 0.45);
+    }
+    :root:not([data-theme="light"]) .store-card.guseo .click-hint {
+      background: rgba(225, 29, 72, 0.18); color: #FDA4AF; border-color: rgba(244, 63, 94, 0.45);
+    }
+    :root:not([data-theme="light"]) .store-card.wassa .click-hint {
+      background: rgba(236, 72, 153, 0.18); color: #F9A8D4; border-color: rgba(244, 114, 182, 0.45);
     }
     .store-card:hover .click-hint {
-      transform: translate(1px, -1px);
-      color: var(--ink);
+      transform: scale(1.06);
+      animation: none;
     }
   </style>
 </head>
@@ -238,7 +260,7 @@
       <a class="store-card sajik" href="https://knock0921.github.io/ziphone-sajik/">
         <div class="card-top">
           <span class="pill sajik">사직점</span>
-          <span class="click-hint">클릭 ↗</span>
+          <span class="click-hint">톡! 클릭 👆</span>
         </div>
         <div>
           <div class="store-name">직폰 사직점</div>
@@ -255,7 +277,7 @@
       <a class="store-card guseo" href="https://knock0921.github.io/ziphone-guseo/">
         <div class="card-top">
           <span class="pill guseo">구서점</span>
-          <span class="click-hint">클릭 ↗</span>
+          <span class="click-hint">톡! 클릭 👆</span>
         </div>
         <div>
           <div class="store-name">직폰 구서점</div>
@@ -272,7 +294,7 @@
       <a class="store-card wassa" href="https://knock0921.github.io/wassaphone-namgu/">
         <div class="card-top">
           <span class="pill wassa">남구점</span>
-          <span class="click-hint">클릭 ↗</span>
+          <span class="click-hint">톡! 클릭 👆</span>
         </div>
         <div>
           <div class="store-name">와싸폰 남구점</div>
