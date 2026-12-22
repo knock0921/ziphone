@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="ko" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>직폰</title>
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="직폰" />
+  <meta property="og:title" content="직폰" />
+  <meta property="og:description" content="실시간 시세표 · 요금 계산 · 유심 이동 — 가까운 직폰 지점을 선택해 주세요." />
+  <meta property="og:url" content="https://knock0921.github.io/ziphone/" />
+  <meta property="og:image" content="https://knock0921.github.io/ziphone/og-ziphone.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="직폰" />
+  <meta name="twitter:description" content="실시간 시세표 · 요금 계산 · 유심 이동" />
+  <meta name="twitter:image" content="https://knock0921.github.io/ziphone/og-ziphone.png" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <script>
+    (function(){
+      var p = new URLSearchParams(location.search);
+      var s = p.get('store');
+      if (s === 'sajik') location.replace('https://knock0921.github.io/ziphone-sajik/');
+      if (s === 'guseo') location.replace('https://knock0921.github.io/ziphone-guseo/');
+      var t = localStorage.getItem('ziphone-hub-theme');
+      if (t) document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --surface-soft: #f1f3f6;
+      --ink: #111318;
+      --muted: #5f6672;
+      --line: rgba(17, 19, 24, 0.08);
+      --shadow: 0 12px 32px rgba(17, 19, 24, 0.07);
+    }
+    :root[data-theme="dark"] {
+      --bg: #0f1013;
+      --surface: #17191e;
+      --surface-soft: #20232a;
+      --ink: #f5f7fa;
+      --muted: #a1a8b5;
+      --line: rgba(255, 255, 255, 0.09);
+      --shadow: 0 16px 38px rgba(0, 0, 0, 0.42);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      word-break: keep-all;
+      -webkit-font-smoothing: antialiased;
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 20px;
+      max-width: 960px; width: 100%; margin: 0 auto;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 9px; font-weight: 900; font-size: 19px; letter-spacing: -0.02em; }
+    .brand-badge {
+      background: #FFD400; color: #141518;
+      font-size: 11px; font-weight: 900;
+      padding: 4px 10px; border-radius: 999px;
+    }
+    .theme-btn {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 7px 13px; border-radius: 999px;
+      font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    main {
+      flex: 1;
+      max-width: 960px; width: 100%; margin: 0 auto;
+      padding: 28px 20px 56px;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .hero { text-align: center; margin-bottom: 34px; }
+    .kicker {
+      display: inline-block;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 12.5px; font-weight: 800;
+      padding: 6px 14px; border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      font-size: clamp(30px, 6vw, 44px);
+      font-weight: 900; letter-spacing: -0.03em;
+      line-height: 1.2; margin-bottom: 12px;
+    }
+    .hero p {
+      font-size: clamp(14.5px, 2.6vw, 16.5px);
+      color: var(--muted); line-height: 1.6;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    @media (max-width: 680px) {
+      .grid { grid-template-columns: 1fr; gap: 14px; }
+      main { justify-content: flex-start; padding-top: 18px; }
+    }
+    .store-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 24px 22px;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: var(--shadow);
+      display: flex; flex-direction: column; gap: 14px;
+      position: relative; overflow: hidden;
+      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    }
+    .store-card::before {
+      content: ""; position: absolute; left: 0; right: 0; top: 0; height: 5px;
+    }
+    .store-card.sajik::before { background: #FFD400; }
+    .store-card.guseo::before { background: linear-gradient(90deg, #E11D48 0%, #10B981 100%); }
+    @media (hover: hover) {
+      .store-card:hover { transform: translateY(-4px); }
+      .store-card.sajik:hover { border-color: #FFD400; }
+      .store-card.guseo:hover { border-color: #E11D48; }
+    }
+    .card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .pill {
+      font-size: 11.5px; font-weight: 900; padding: 4px 11px; border-radius: 999px;
+    }
+    .pill.sajik { background: #FFD400; color: #141518; }
+    .pill.guseo { background: #E11D48; color: #fff; }
+    .theme-dots { display: inline-flex; gap: 5px; align-items: center; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.2); }
+    .store-name { font-size: 26px; font-weight: 900; letter-spacing: -0.03em; }
+    .store-station { font-size: 14px; font-weight: 700; color: var(--muted); }
+    .store-meta {
+      background: var(--surface-soft);
+      border-radius: 14px;
+      padding: 13px 14px;
+      display: grid; gap: 7px;
+      font-size: 13.5px; line-height: 1.45;
+    }
+    .meta-row { display: flex; justify-content: space-between; gap: 10px; }
+    .meta-row span:first-child { color: var(--muted); font-weight: 700; flex-shrink: 0; }
+    .meta-row span:last-child { font-weight: 700; text-align: right; }
+    .cta {
+      margin-top: auto;
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 14px 16px; border-radius: 14px;
+      font-size: 15px; font-weight: 900; letter-spacing: -0.01em;
+    }
+    .cta.sajik { background: #FFD400; color: #141518; }
+    .cta.guseo { background: #E11D48; color: #ffffff; }
+    footer {
+      text-align: center;
+      padding: 20px 16px 32px;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-badge">휴대폰성지</span>
+      <span>직폰</span>
+    </div>
+    <button class="theme-btn" id="themeBtn" onclick="toggleTheme()">☀️ 라이트</button>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="kicker">실시간 시세표 · 요금 계산 · 유심 이동</div>
+      <h1>어느 지점으로<br/>안내해 드릴까요?</h1>
+      <p>매장을 선택하시면 <strong>오늘의 특가 시세표, 월 요금 비교, 인터넷·TV, 키즈폰</strong>까지<br/>지점별 전용 화면으로 바로 연결됩니다.</p>
+    </div>
+
+    <div class="grid">
+      <a class="store-card sajik" href="https://knock0921.github.io/ziphone-sajik/">
+        <div class="card-top">
+          <span class="pill sajik">사직점</span>
+          <span class="theme-dots">
+            <span class="dot" style="background:#FFD400"></span>
+            <span class="dot" style="background:#141518"></span>
+          </span>
+        </div>
+        <div>
+          <div class="store-name">직폰 사직점</div>
+          <div class="store-station">3호선 종합운동장역 5번 출구 앞</div>
+        </div>
+        <div class="store-meta">
+          <div class="meta-row"><span>주소</span><span>부산 연제구 아시아드대로 39, 1층</span></div>
+          <div class="meta-row"><span>영업시간</span><span>평일·토 10~20시 / 일 10~19시</span></div>
+          <div class="meta-row"><span>주차</span><span>레이카운티 2단지 상가 무료</span></div>
+        </div>
+        <div class="cta sajik">사직점 시세표 보기 →</div>
+      </a>
+
+      <a class="store-card guseo" href="https://knock0921.github.io/ziphone-guseo/">
+        <div class="card-top">
+          <span class="pill guseo">구서점</span>
+          <span class="theme-dots">
+            <span class="dot" style="background:#E11D48"></span>
+            <span class="dot" style="background:#FFFFFF"></span>
+            <span class="dot" style="background:#10B981"></span>
+          </span>
+        </div>
+        <div>
+          <div class="store-name">직폰 구서점</div>
+          <div class="store-station">1호선 구서역 1·3번 출구 도보 3분</div>
+        </div>
+        <div class="store-meta">
+          <div class="meta-row"><span>주소</span><span>부산 금정구 금정로233번길 63, 1층</span></div>
+          <div class="meta-row"><span>영업시간</span><span>평일 10~20시 / 일 10~19시</span></div>
+          <div class="meta-row"><span>주차</span><span>102동 건물 옆 주차장 입구</span></div>
+        </div>
+        <div class="cta guseo">구서점 시세표 보기 →</div>
+      </a>
+    </div>
+  </main>
+
+  <footer>
+    <strong>직폰</strong> · 지점별 시세표는 카카오톡 채널 기준으로 30분마다 자동 업데이트됩니다.
+  </footer>
+
+  <script>
+    function syncBtn(){
+      var dark = document.documentElement.getAttribute('data-theme') !== 'light';
+      document.getElementById('themeBtn').textContent = dark ? '☀️ 라이트' : '🌙 다크';
+    }
+    function toggleTheme(){
+      var cur = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+      var next = cur === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('ziphone-hub-theme', next);
+      syncBtn();
+    }
+    syncBtn();
+  </script>
+</body>
+</html>
