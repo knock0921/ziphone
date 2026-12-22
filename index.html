@@ -139,7 +139,7 @@
     }
     .pill.sajik { background: #FFD400; color: #141518; }
     .pill.guseo { background: #E11D48; color: #fff; }
-    .theme-dots { display: inline-flex; gap: 5px; align-items: center; }
+    .theme-dots { display: none; }
     .dot { width: 10px; height: 10px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.2); }
     .store-name { font-size: 26px; font-weight: 900; letter-spacing: -0.03em; }
     .store-station { font-size: 14px; font-weight: 700; color: var(--muted); }
@@ -152,7 +152,7 @@
     }
     .meta-row { display: flex; justify-content: space-between; gap: 10px; }
     .meta-row span:first-child { color: var(--muted); font-weight: 700; flex-shrink: 0; }
-    .meta-row span:last-child { font-weight: 700; text-align: right; }
+    .meta-row span:last-child { font-weight: 700; text-align: right; white-space: nowrap; }
     .cta {
       margin-top: auto;
       display: flex; align-items: center; justify-content: center; gap: 6px;
@@ -223,8 +223,6 @@
       <a class="store-card sajik" href="https://knock0921.github.io/ziphone-sajik/">
         <div class="card-top">
           <span class="pill sajik">사직점</span>
-          <span class="theme-dots">
-            <span class="dot" style="background:#FFD400"></span>
             <span class="dot" style="background:#141518"></span>
           </span>
         </div>
@@ -234,7 +232,7 @@
         </div>
         <div class="store-meta">
           <div class="meta-row"><span>주소</span><span>부산 연제구 아시아드대로 39, 1층</span></div>
-          <div class="meta-row"><span>영업시간</span><span>평일·토 10~20시 / 일 10~19시</span></div>
+          <div class="meta-row"><span>영업시간</span><span>평일·토 10~20 / 일 10~19</span></div>
           <div class="meta-row"><span>주차</span><span>레이카운티 2단지 상가 무료</span></div>
         </div>
         <div class="cta sajik">사직점 시세표 보기 →</div>
@@ -243,8 +241,6 @@
       <a class="store-card guseo" href="https://knock0921.github.io/ziphone-guseo/">
         <div class="card-top">
           <span class="pill guseo">구서점</span>
-          <span class="theme-dots">
-            <span class="dot" style="background:#E11D48"></span>
             <span class="dot" style="background:#FFFFFF"></span>
             <span class="dot" style="background:#10B981"></span>
           </span>
@@ -254,8 +250,8 @@
           <div class="store-station">1호선 구서역 1·3번 출구 도보 3분</div>
         </div>
         <div class="store-meta">
-          <div class="meta-row"><span>주소</span><span>부산 금정구 금정로233번길 63, 1층</span></div>
-          <div class="meta-row"><span>영업시간</span><span>평일 10~20시 / 일 10~19시</span></div>
+          <div class="meta-row"><span>주소</span><span>부산 금정구 금정로233번길 63</span></div>
+          <div class="meta-row"><span>영업시간</span><span>평일 10~20 / 일 10~19</span></div>
           <div class="meta-row"><span>주차</span><span>포세이돈 상가 지하 무료</span></div>
         </div>
         <div class="cta guseo">구서점 시세표 보기 →</div>
@@ -264,8 +260,6 @@
       <a class="store-card wassa" href="https://knock0921.github.io/wassaphone-namgu/">
         <div class="card-top">
           <span class="pill wassa">남구점</span>
-          <span class="theme-dots">
-            <span class="dot" style="background:#BE185D"></span>
             <span class="dot" style="background:#EC4899"></span>
             <span class="dot" style="background:#FCE7F3"></span>
           </span>
@@ -276,7 +270,7 @@
         </div>
         <div class="store-meta">
           <div class="meta-row"><span>주소</span><span>부산 남구 분포로 113, 1층</span></div>
-          <div class="meta-row"><span>영업시간</span><span>평일 10~20시 / 일 10~19시</span></div>
+          <div class="meta-row"><span>영업시간</span><span>평일 10~20 / 일 10~19</span></div>
           <div class="meta-row"><span>주차</span><span>메트로시티 상가 지하 무료</span></div>
         </div>
         <div class="cta wassa">남구점 시세표 보기 →</div>
