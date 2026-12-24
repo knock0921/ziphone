@@ -182,10 +182,7 @@
       background: linear-gradient(180deg, #FFFFFF 0%, #FFFDF0 100%) !important;
       border-color: #FDE047 !important;
     }
-    :root[data-theme="light"] .store-card.guseo {
-      background: #e11d48 !important;
-      border-color: #FECDD3 !important;
-    }
+    :root[data-theme="light"] .store-card.guseo { background: linear-gradient(180deg, #FFFFFF 0%, #FFF7F8 100%) !important; border-color: #FECDD3 !important; }
 
     .store-card.wassa::before { background: linear-gradient(90deg, #BE185D 0%, #EC4899 100%); }
     @media (hover: hover) {
@@ -259,6 +256,12 @@
     .cta.dc:hover { background: #1e40af; }
     :root[data-theme="dark"] .store-card.dc { border-color: rgba(96, 165, 250, 0.38); }
     :root[data-theme="dark"] .store-card.dc:hover { border-color: #60a5fa; }
+  
+    .store-card.dc::before { background: #1d4ed8; }
+    .store-card.dc { background: linear-gradient(180deg, #FFFFFF 0%, #F5F9FF 100%) !important; border-color: #BFDBFE !important; }
+    .store-card.dc .click-hint { background: #DBEAFE; color: #1E40AF; border: 1px solid #60A5FA; }
+    :root[data-theme="dark"] .store-card.dc { background: var(--surface) !important; border-color: rgba(96, 165, 250, 0.38) !important; }
+    :root[data-theme="dark"] .store-card.dc .click-hint { background: rgba(37, 99, 235, 0.22); color: #93C5FD; border-color: rgba(96, 165, 250, 0.5); }
   </style>
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
